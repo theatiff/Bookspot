@@ -48,7 +48,7 @@ For questions, suggestions, or feedback, feel free to connect with me.
 * **GitHub:** [Atif Khan](https://github.com/theatiff/)
 ## Disclaimer
  
-This website is created for entertainment and educational purposes. All games are provided as-is. Game names, trademarks, and third-party assets belong to their respective owners.
+This website is created for entertainment and educational purposes. All trademarks, and third-party assets belong to their respective owners.
  
 &copy; 2026 Atif Khan.
 

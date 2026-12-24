@@ -30,3 +30,25 @@ HTML, CSS, TypeScript, PDF.js, Cloudflare Pages and Cloudflare R2.
  
 The R2 connection is set in `wrangler.toml`.
  
+## License
+ 
+This project is licensed under the Apache License 2.0. You are free to use, modify, and distribute this project according to the license terms.
+ 
+See the [LICENSE](LICENSE) and [NOTICE](NOTICE) files for details.
+ 
+## Author
+ 
+**Atif Khan**
+Specialization in Artificial Intelligence and Machine Learning
+ 
+## Find Me Online
+For questions, suggestions, or feedback, feel free to connect with me.
+ 
+* **Portfolio:** [Webspace](https://theatif.pages.dev/)
+* **GitHub:** [Atif Khan](https://github.com/theatiff/)
+## Disclaimer
+ 
+This website is created for entertainment and educational purposes. All games are provided as-is. Game names, trademarks, and third-party assets belong to their respective owners.
+ 
+&copy; 2026 Atif Khan.
+

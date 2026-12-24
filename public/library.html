@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bookspot</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="refresh.css">
+</head>
+<body>
+<header><h1><a href="index.html" style="color:inherit;text-decoration:none"><img class="logo" src="logo.png" alt="">Bookspot</a></h1><button id="themeBtn">Dark / light</button><button id="addBtn" class="main">Add book</button><button id="outBtn">Log out</button></header>
+<main>
+  <p id="stats"></p>
+  <div class="tools">
+    <input id="search" type="search" placeholder="Search title or author" aria-label="Search">
+    <button id="viewBtn" type="button">List view</button>
+    <select id="category" aria-label="Category"></select>
+    <select id="sort" aria-label="Sort"><option value="added">Recently added</option><option value="opened">Recently opened</option><option value="title">Title</option><option value="author">Author</option></select>
+    <label><input id="favOnly" type="checkbox"> Favourites</label>
+  </div>
+  <button id="resume" type="button" hidden></button>
+  <div id="shelf"></div>
+</main>
+
+<dialog id="login"><form id="loginForm"><h2>Open your library</h2>
+  <input id="password" type="password" placeholder="Owner password" required><button class="main">Log in</button><p id="loginMsg"></p></form></dialog>
+
+<dialog id="upload"><form id="uploadForm"><h2>Add a book</h2>
+  <input name="file" type="file" accept="application/pdf,.pdf" required><small id="size"></small>
+  <input name="title" placeholder="Title" required><input name="author" placeholder="Author">
+  <input name="category" list="cats" placeholder="Category (or type a new one)"><datalist id="cats"></datalist>
+  <input name="year" type="number" placeholder="Publication year">
+  <textarea name="description" placeholder="Description" maxlength="600"></textarea>
+  <progress id="bar" max="100" value="0"></progress><p id="uploadMsg"></p>
+  <button class="main">Upload book</button><button type="button" data-close>Close</button></form></dialog>
+
+<dialog id="detail"></dialog>
+
+<dialog id="reader">
+  <nav><button id="prev">Previous</button><span><input id="pageNo" type="number" min="1" aria-label="Page"> of <b id="total"></b></span><button id="next">Next</button>
+  <button id="zoomOut" aria-label="Zoom out">−</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="night" aria-pressed="false">Night pages</button><button id="full">Fullscreen</button><button id="closeReader">Close</button></nav>
+  <input id="slider" type="range" min="1" value="1" aria-label="Jump to page">
+  <p id="readerMsg"></p><div id="stage"><canvas id="canvas"></canvas></div>
+</dialog>
+<script type="module" src="app.js"></script>
+</body></html>

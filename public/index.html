@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bookspot</title>
+<link rel="icon" type="image/png" href="logo.png">
+<meta name="claude:search" content="Home page for Bookspot, a personal digital bookshelf. Pick one of three showcase book covers to see its details, with animated 3D books and a colour that changes for each one.">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:#14151a}body{margin:0;font:16px/1.6 Manrope,sans-serif;color:#14151a;background:#f6f7fb}
+h1,h2,h3{font-family:Syne,sans-serif;line-height:1.1;margin:0 0 12px}
+.wrap{max-width:1100px;margin:auto;padding:20px}
+#hero{--c:#cfe8ee;--t:#10303a;background:var(--c);color:var(--t);transition:background .6s,color .6s}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}header strong{font:800 1.5rem Syne,sans-serif}
+.btn{position:relative;overflow:hidden;z-index:0;display:inline-block;border:2px solid currentColor;border-radius:99px;padding:11px 24px;font:700 .95rem Manrope,sans-serif;color:inherit;background:none;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn::before{content:"";position:absolute;inset:0;background:#ffb938;transform:scaleX(0);transform-origin:left;transition:transform .35s;z-index:-1}
+.btn:hover,.btn:focus-visible{color:#14151a;transform:translateY(-3px);box-shadow:0 10px 24px #0004}.btn:hover::before,.btn:focus-visible::before{transform:scaleX(1)}.btn:active{transform:scale(.95)}
+.stage{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;min-height:520px}
+h1{font-size:clamp(2.2rem,6vw,4rem)}
+#books{display:flex;justify-content:center;align-items:center;perspective:1200px;min-height:400px}
+.b{border:0;padding:0;background:none;cursor:pointer;width:34%;margin:0 -2%;transition:transform .6s cubic-bezier(.2,.9,.3,1.3)}
+.b img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:4px 10px 10px 4px;box-shadow:6px 5px 0 #eee,14px 24px 40px #0007}
+.b{transform:rotateY(28deg) scale(.88)}.b:hover{transform:rotateY(8deg) translateY(-14px)}
+.b[aria-pressed=true]{transform:scale(1.25);z-index:2;position:relative}
+#info{animation:in .5s}@keyframes in{from{opacity:0;transform:translateY(16px)}}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px}dt{opacity:.7}dd{margin:0;font-weight:700}
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;padding-block:56px}.about div{border-top:4px solid #14151a;padding-top:16px}
+footer{background:#14151a;color:#fff;text-align:center;padding:32px}
+@media(max-width:760px){.stage{grid-template-columns:1fr;padding-block:24px}#books{min-height:300px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto}}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:flex-end}a{color:inherit}nav a:not(.btn){text-decoration:none;font-weight:700}header{flex-wrap:wrap}
+h1{font-size:clamp(2.2rem,6vw,4rem)}h2{font-size:2rem}#info{text-align:center;margin-top:44px}#info h3{margin:0}
+main section{padding-block:44px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;padding:0;list-style-position:inside}
+.grid>*{background:#fff;border-radius:18px;padding:22px}.grid h3{display:inline-block}li::marker{font:800 1.4rem Syne,sans-serif}.nums h3{font-size:2.2rem;display:block}
+details{background:#fff;border-radius:12px;padding:14px 18px;margin-bottom:10px}summary{cursor:pointer;font-weight:700}
+#form{display:grid;gap:12px;max-width:520px}input,select,textarea{font:inherit;padding:12px;border:1px solid #bbc;border-radius:12px;background:#fff;color:inherit}
+footer button{font:inherit;color:inherit;background:none;border:0;text-decoration:underline;cursor:pointer}footer a{margin-inline:8px}dialog{border:0;border-radius:18px;max-width:420px;padding:24px}
+</style></head><body>
+<section id="hero"><div class="wrap" id="home">
+<header><strong><img class="logo" src="logo.png" alt="">Bookspot</strong><nav><a href="#home">Home</a><a href="#about">About</a><a href="#features">Features</a><a href="#how">How It Works</a><a class="btn start" href="library.html">Get Started</a></nav></header>
+<div class="stage"><div><h1>Welcome to Bookspot</h1><p>Your own online library. Keep your PDF books in one place and read them wherever you are.</p><p><a class="btn start" href="library.html">Get Started</a> <a class="btn" href="#about">Learn More</a></p></div>
+<div><div id="books"></div><div id="info" aria-live="polite"></div></div></div></div></section><main><section id="about" class="wrap"><h2>About Bookspot</h2><div class="grid"><div><h3>What is Bookspot?</h3><p>A personal digital library for PDF books, with a built-in reader.</p></div><div><h3>Why was it created?</h3><p>To stop books getting lost across phones, computers and download folders.</p></div><div><h3>What can you do with it?</h3><p>The owner can add books, sort them, read them and continue where they left off.</p></div></div></section><section id="features" class="wrap"><h2>Our Features</h2><div class="grid"><div><h3>Personal Digital Library</h3><p>A bookshelf that holds your own collection.</p></div><div><h3>Read Anywhere</h3><p>Open your books on a phone, tablet or computer.</p></div><div><h3>Organize Your Books</h3><p>Search, sort, use categories and mark favourites.</p></div><div><h3>Save Reading Progress</h3><p>Come back to the page where you stopped.</p></div><div><h3>Secure Cloud Storage</h3><p>Your books are stored online behind a private login.</p></div><div><h3>Easy PDF Access</h3><p>Read in the browser or download a copy.</p></div></div></section><section id="how" class="wrap"><h2>How It Works</h2><ol class="grid"><li><h3>Open Bookspot</h3><p>Visit the website and log in.</p></li><li><h3>Explore Your Library</h3><p>Browse your shelf or search for a title.</p></li><li><h3>Choose a Book</h3><p>Click a cover to see its details.</p></li><li><h3>Start Reading</h3><p>Press Read and enjoy.</p></li></ol></section><section id="why" class="wrap"><h2>Why Bookspot?</h2><div class="grid"><div><h3>Simple to use</h3><p>Clear buttons and a tidy shelf.</p></div><div><h3>Access from anywhere</h3><p>All you need is a browser and internet.</p></div><div><h3>Your books in one place</h3><p>No more hunting through folders.</p></div><div><h3>Personal reading space</h3><p>No ads and no feed, only your books.</p></div></div></section><section id="faq" class="wrap"><h2>Questions</h2><details><summary>What is Bookspot?</summary><p>A personal online library for reading and organising PDF books.</p></details><details><summary>Is Bookspot free?</summary><p>Bookspot has no paid plan. It is a personal library, not a public service.</p></details><details><summary>Can I upload my own PDFs?</summary><p>The library owner can, after logging in. There are no visitor accounts.</p></details><details><summary>Can I read books on mobile?</summary><p>Yes. The pages adjust to small screens.</p></details><details><summary>Are my books secure?</summary><p>Books sit behind a private password. No website is perfectly safe, so use a long, unique one.</p></details></section></main><footer><div class="foot">
+<div><strong><img class="logo" src="logo.png" alt="">Bookspot</strong><p>Your books, one shelf. By Atif Khan.</p></div>
+<div><h3>Platform</h3><a href="library.html">My library</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#about">About</a></div>
+<div><h3>Contact</h3><a href="mailto:thiatiff@gmail.com">&#128231; Email: thiatiff@gmail.com</a><a href="https://github.com/theatiff" target="_blank" rel="noopener">&#128187; GitHub: github.com/theatiff</a></div>
+</div><div class="foot-note"><p>Your library is private. Only add books you have the right to keep.</p>
+<p><button data-d="privacy">Privacy Policy</button> <button data-d="terms">Terms and Conditions</button> © 2026 Bookspot</p></div></footer><dialog id="privacy"><h2>Privacy Policy</h2><p>The library keeps the owner’s books and reading progress. Fonts load from Google Fonts.</p><form method="dialog"><button class="btn">Close</button></form></dialog><dialog id="terms"><h2>Terms and Conditions</h2><p>Bookspot is for personal reading. Only add books you have the right to keep, and do not share copyrighted books without permission.</p><form method="dialog"><button class="btn">Close</button></form></dialog>
+<script>
+const books=[
+{img:'covers/1.jpg',c:'#cfe8ee',t:'#10303a',title:'Ikigai',author:'Héctor García and Francesc Miralles',topic:'Personal development',pages:123,text:'A look at the Japanese idea of having a reason to get up each morning, and how it connects to a long and happy life.'},
+{img:'covers/2.jpg',c:'#221d1a',t:'#f3e6d3',title:'The Art of War',author:'Sun Tzu, translated by Thomas Cleary',topic:'Strategy',pages:509,text:'The ancient Chinese classic on planning, leadership and winning with as little conflict as possible, with commentaries.'},
+{img:'covers/3.jpg',c:'#10308a',t:'#fff',title:'Russian Short Stories',author:'Language Guru',topic:'Language learning',pages:86,text:'Short stories for beginner and intermediate learners who want to practise Russian and build vocabulary.'}];
+const $=id=>document.getElementById(id);
+function pick(i){const b=books[i];$('hero').style.setProperty('--c',b.c);$('hero').style.setProperty('--t',b.t);
+$('info').innerHTML=`<h3>${b.title}</h3><p>${b.author}<br>${b.topic}, ${b.pages} PDF pages</p><p>${b.text}</p>`;
+[...$('books').children].forEach((el,n)=>el.setAttribute('aria-pressed',n===i))}
+books.forEach((b,i)=>{const el=document.createElement('button');el.className='b';el.innerHTML=`<img src="${b.img}" alt="${b.title} cover">`;el.onclick=()=>pick(i);$('books').append(el)});
+pick(0);
+document.querySelectorAll('[data-d]').forEach(el=>el.onclick=()=>$(el.dataset.d).showModal());
+</script><style>
+body{background:#0e1020;color:#eef0ff}html{scroll-padding-top:80px}
+body>header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;padding:12px max(20px,calc((100% - 1060px)/2));background:#0e1020d9;backdrop-filter:blur(14px);color:#eef0ff}
+#progressLine{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:4px;width:100%;background:#ffb938;transform-origin:left;transform:scaleX(0);z-index:11}
+main section h2{font-size:clamp(2rem,5vw,3.2rem)}
+.grid>*,details{background:#1a1d35;border:1px solid #ffffff1c;transition:transform .3s,border-color .3s}
+.grid>*:hover{transform:translateY(-8px);border-color:#ffb938;background:radial-gradient(circle at var(--x,50%) var(--y,50%),#3b3f70,#1a1d35 70%)}
+#features .grid{grid-template-columns:repeat(6,1fr)}#features .grid>*{grid-column:span 2;min-height:170px}#features .grid>:nth-child(1),#features .grid>:nth-child(6){grid-column:span 4}
+#how ol{display:block;border-left:3px solid #ffb938;margin-left:12px;padding-left:24px}#how li{margin-bottom:16px;max-width:560px}
+.about{display:block}input,select,textarea{background:#1a1d35;border-color:#ffffff33}dialog{background:#1a1d35;color:#eef0ff}
+#books img{animation:float 5s ease-in-out infinite}#books .b:nth-child(2) img{animation-delay:-1.6s}#books .b:nth-child(3) img{animation-delay:-3.2s}
+@keyframes float{50%{transform:translateY(-14px)}}
+.stage h1{animation:rise .9s both}@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+.hide{opacity:0;translate:0 40px}.reveal{transition:opacity .7s,translate .7s,transform .3s}
+details[open] p{animation:rise .4s}
+@media(max-width:760px){#features .grid>*{grid-column:1/-1!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script>
+document.body.prepend(document.querySelector('header'));
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!calm){const seen=new IntersectionObserver(list=>list.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('hide');seen.unobserve(e.target)}}));
+document.querySelectorAll('main h2,.grid>*,details').forEach(el=>{el.classList.add('reveal','hide');seen.observe(el)})}
+document.querySelectorAll('.grid>*').forEach(el=>el.onpointermove=e=>{const r=el.getBoundingClientRect();el.style.setProperty('--x',e.clientX-r.left+'px');el.style.setProperty('--y',e.clientY-r.top+'px')});
+</script>
+<style>
+:root{--bg:#f2f8f5;--card:#fff;--ink:#102a24;--line:#cfe3da;--acc:#0f7a60;--on:#fff;--hero:#dcf1e8;color-scheme:light}
+:root.dark{--bg:#0a1714;--card:#12251f;--ink:#e8f5ef;--line:#25453b;--acc:#3ee0b0;--on:#062019;--hero:#0f2b23;color-scheme:dark}
+html,body{background:var(--bg);color:var(--ink);overflow-x:clip}
+#hero{background:var(--hero)!important;color:var(--ink)!important}
+body>header{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
+.grid>*,details,dialog,input,select,textarea{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.grid>*,details{border-radius:12px;border-top:4px solid var(--acc)}
+.grid>*:hover{border-color:var(--acc);background:radial-gradient(circle at var(--x,50%) var(--y,50%),var(--hero),var(--card) 70%)}
+.btn{border-radius:10px;border-color:var(--acc)}.btn::before{background:#ff7a59}.btn.start{background:var(--acc);color:var(--on)}.btn.start:hover{background:#ff7a59;color:#2b0d05}
+#how ol{border-color:var(--acc)}#progressLine{background:#ff7a59}footer{background:var(--card);color:var(--ink);border-top:1px solid var(--line)}
+#mode,#menu{min-width:44px;min-height:44px;font:inherit;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;padding:8px 14px}
+#menu{display:none}img{max-width:100%}
+@media(max-width:1024px){#features .grid{grid-template-columns:repeat(2,1fr)}#features .grid>*{grid-column:auto!important}.stage{gap:16px}h1{font-size:clamp(2rem,5.5vw,3.2rem)}}
+@media(max-width:860px){#menu{display:block}body>header{flex-wrap:wrap}body>header nav{display:none;width:100%;flex-direction:column;align-items:stretch;text-align:center;gap:14px;padding-top:12px}body>header nav.open{display:flex}}
+@media(max-width:760px){.stage{text-align:center}main section{padding-block:28px}.b{width:30%}.b[aria-pressed=true]{transform:scale(1.18)}}
+@media(max-width:560px){#features .grid{grid-template-columns:1fr}#form .btn{width:100%}}
+</style>
+<script>
+(()=>{const root=document.documentElement,head=document.querySelector('header'),nav=head.querySelector('nav');
+const make=(id,text)=>Object.assign(document.createElement('button'),{id,type:'button',textContent:text});
+const mode=make('mode',''),menu=make('menu','Menu'),box=document.createElement('span');box.append(mode,' ',menu);head.insertBefore(box,nav);box.style.marginLeft='auto';nav.style.order=1;
+const set=d=>{root.classList.toggle('dark',d);mode.textContent=d?'\u2600 Light':'\u263e Dark'};
+let saved=null;try{saved=localStorage.getItem('dark')}catch{}
+set(saved===null?(root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches):saved==='1');
+mode.onclick=()=>{const d=!root.classList.contains('dark');set(d);try{localStorage.setItem('dark',d?'1':'')}catch{}};
+menu.setAttribute('aria-expanded','false');menu.onclick=()=>menu.setAttribute('aria-expanded',nav.classList.toggle('open'));
+nav.onclick=e=>{if(e.target.closest('a')){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}};})();
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="refresh.css"><script src="refresh.js"></script>
+</body></html>

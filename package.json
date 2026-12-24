@@ -1,0 +1,1 @@
+{"name":"bookspot","private":true,"scripts":{"build":"tsc","dev":"tsc && wrangler pages dev"},"devDependencies":{"form-data":"^4.0.7","typescript":"^5","undici-types":"^8.14.1","wrangler":"^4"}}

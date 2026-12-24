@@ -1,5 +1,5 @@
 ssd
-ss
+s
 
 
 # Bookspot

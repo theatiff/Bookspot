@@ -3,8 +3,10 @@
 # Bookspot
 Your personal online library to store and read PDF books anywhere.
 
+##
 ![Bookspot home page](screenshots/screenshot.png)
- 
+##
+
 ## About
 Bookspot keeps your PDF books on one shelf, so you can read them in your browser on a phone, tablet or laptop.
  
